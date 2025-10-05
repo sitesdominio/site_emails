@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="geral.css">
+    <title>Lista de E-mails</title>
+</head>
+<body> 
+  <div id="particles-js"></div> <!-- stats - count particles -->
+  <div class="count-particles"> <span class="js-count-particles">--</span></div> <!-- particles.js lib - https://github.com/VincentGarreau/particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script> <!-- stats.js lib -->
+  <script src="https://threejs.org/examples/js/libs/stats.min.js"></script>
+      
+    <header>
+        <div class="form-group">
+            <label for="paginaSelect">Navegue entre as Páginas:</label>
+            <select id="paginaSelect">
+                <option value="">-- Escolha uma Página --</option>
+                <option value="index.html">Geral</option>
+                <option value="fundamental1.html"> Turma 61 </option>
+                <option value="fundamental2.html"> Turma 71 </option>
+                <option value="fundamental3.html"> Turma 81 </option>
+                <option value="fundamental4.html"> Turma 82 </option>
+                <option value="fundamental5.html"> Turma 91 </option>
+                <option value="fundamental6.html"> Turma 111 </option>
+                <option value="fundamental7.html"> Turma 121 </option>
+                <option value="fundamental8.html"> Turma 131 </option>
+            </select>
+        </div>
+    </header>
+
+    <section id="email">
+        <h1>Gerenciador de E-mails</h1> <!-- Título maior e mais destacado -->
+        <p>Adicione e gerencie os e-mails de forma simples e organizada.</p> <!-- Texto introdutório -->
+
+        <div class="input-group">
+            <input type="text" id="newName" placeholder="Digite o nome">
+            <input type="text" id="newEmail" placeholder="Digite o e-mail">
+            <select name="Categoria" id="newTurma" required>
+                <option value="ㅤㅤ">Selecione a Turma</option>
+                <option value="61">61</option>
+                <option value="71">71</option>
+                <option value="81">81</option>
+                <option value="82">82</option>
+                <option value="91">91</option>
+                <option value="111">111</option>
+                <option value="121">121</option>
+                <option value="131">131</option>
+            </select>
+        </div>
+        <img class="input-group2" src="Logoverdecom-removebg-preview.png"></img>
+<br><br><br>
+        <div class="button-group">
+            <button class="btn-primary" onclick="adicionarEmail()">Adicionar E-mail</button>
+            <button class="btn-primary" onclick="redirecionarGmail()">Enviar E-mail</button>
+            <button class="btn-secondary" onclick="marcarTodos()">Marcar Todos ✅</button>
+            <button class="btn-secondary" onclick="desmarcarTodos()">Desmarcar Todos ⬜</button>
+            <button class="btn-danger" onclick="removerSelecionados()">Excluir Email Selecionado</button>
+            <h3>( Ao apagar todos os emails de um determinado usuário, o usuário será exclúido automaticamente.)</h3>
+<br>
+            <h3>( Ao acessar pelo celular, rolar a tabela para a direita>>>.)</h3>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Turma</th>
+                </tr>
+            </thead>
+            <tbody id="emailTableBody">
+                <tr><td>Alice Pozzobon Schuster</td>
+                    <td><input type="checkbox" class="email" value="00000151@sinodalprado.com.br"> 00000151@sinodalprado.com.br</td>
+                    <td><input type="checkbox" class="email" value="alexandre.schuster@gmail.com"> alexandre.schuster@gmail.com</td>
+                    <td><input type="checkbox" class="email" value="g.pozzebon@gmail.com"> g.pozzebon@gmail.com
+                    </td><td>111</td></tr>
+                <!-- Turma 61 -->
+<tr><td>Pelé Santos da Silva</td><td><input type="checkbox" class="email" value="pele@testeemail.com"> pele@testeemail.com</td><td><input type="checkbox" class="email" value="pele10@gmail.com"> pele10@gmail.com</td><td><input type="checkbox" class="email" value="pele.santos@teste.com"> pele.santos@teste.com</td><td>61</td></tr>
+<tr><td>Romário de Souza Faria</td><td><input type="checkbox" class="email" value="romario@testeemail.com"> romario@testeemail.com</td><td><input type="checkbox" class="email" value="romario11@gmail.com"> romario11@gmail.com</td><td><input type="checkbox" class="email" value="romario.souza@teste.com"> romario.souza@teste.com</td><td>61</td></tr>
+<tr><td>Ronaldo Nazário Lima</td><td><input type="checkbox" class="email" value="ronaldo@testeemail.com"> ronaldo@testeemail.com</td><td><input type="checkbox" class="email" value="r9@gmail.com"> r9@gmail.com</td><td><input type="checkbox" class="email" value="ronaldo.nazario@teste.com"> ronaldo.nazario@teste.com</td><td>61</td></tr>
+<tr><td>Garrincha Pereira dos Santos</td><td><input type="checkbox" class="email" value="garrincha@testeemail.com"> garrincha@testeemail.com</td><td><input type="checkbox" class="email" value="garrincha7@gmail.com"> garrincha7@gmail.com</td><td><input type="checkbox" class="email" value="garrincha.santos@teste.com"> garrincha.santos@teste.com</td><td>61</td></tr>
+<tr><td>Rivaldo Ferreira</td><td><input type="checkbox" class="email" value="rivaldo@testeemail.com"> rivaldo@testeemail.com</td><td><input type="checkbox" class="email" value="rivaldo10@gmail.com"> rivaldo10@gmail.com</td><td><input type="checkbox" class="email" value="rivaldo.ferreira@teste.com"> rivaldo.ferreira@teste.com</td><td>61</td></tr>
+<tr><td>Zico Cordeiro</td><td><input type="checkbox" class="email" value="zico@testeemail.com"> zico@testeemail.com</td><td><input type="checkbox" class="email" value="zico10@gmail.com"> zico10@gmail.com</td><td><input type="checkbox" class="email" value="zico.cordeiro@teste.com"> zico.cordeiro@teste.com</td><td>61</td></tr>
+<tr><td>Careca Nunes</td><td><input type="checkbox" class="email" value="careca@testeemail.com"> careca@testeemail.com</td><td><input type="checkbox" class="email" value="careca9@gmail.com"> careca9@gmail.com</td><td><input type="checkbox" class="email" value="careca.nunes@teste.com"> careca.nunes@teste.com</td><td>61</td></tr>
+<tr><td>Juninho Pernambucano</td><td><input type="checkbox" class="email" value="juninho@testeemail.com"> juninho@testeemail.com</td><td><input type="checkbox" class="email" value="juninho8@gmail.com"> juninho8@gmail.com</td><td><input type="checkbox" class="email" value="juninho.pernambucano@teste.com"> juninho.pernambucano@teste.com</td><td>61</td></tr>
+<tr><td>Djalminha Souza</td><td><input type="checkbox" class="email" value="djalminha@testeemail.com"> djalminha@testeemail.com</td><td><input type="checkbox" class="email" value="djalminha10@gmail.com"> djalminha10@gmail.com</td><td><input type="checkbox" class="email" value="djalminha.souza@teste.com"> djalminha.souza@teste.com</td><td>61</td></tr>
+<tr><td>Leandro Amaral</td><td><input type="checkbox" class="email" value="leandro@testeemail.com"> leandro@testeemail.com</td><td><input type="checkbox" class="email" value="leandro.amaral@gmail.com"> leandro.amaral@gmail.com</td><td><input type="checkbox" class="email" value="leandro.a@teste.com"> leandro.a@teste.com</td><td>61</td></tr>
+
+<!-- Turma 71 -->
+<tr><td>Cristiano Ronaldo dos Santos Aveiro</td><td><input type="checkbox" class="email" value="cristiano@testeemail.com"> cristiano@testeemail.com</td><td><input type="checkbox" class="email" value="cr7@gmail.com"> cr7@gmail.com</td><td><input type="checkbox" class="email" value="ronaldo.cristiano@teste.com"> ronaldo.cristiano@teste.com</td><td>71</td></tr>
+<tr><td>Bruno Fernandes</td><td><input type="checkbox" class="email" value="bruno@testeemail.com"> bruno@testeemail.com</td><td><input type="checkbox" class="email" value="bruno.fernandes@gmail.com"> bruno.fernandes@gmail.com</td><td><input type="checkbox" class="email" value="bfernandes@teste.com"> bfernandes@teste.com</td><td>71</td></tr>
+<tr><td>João Félix Sequeira</td><td><input type="checkbox" class="email" value="joaofelix@testeemail.com"> joaofelix@testeemail.com</td><td><input type="checkbox" class="email" value="felix.joao@gmail.com"> felix.joao@gmail.com</td><td><input type="checkbox" class="email" value="joao.felix@teste.com"> joao.felix@teste.com</td><td>71</td></tr>
+<tr><td>Diogo Jota</td><td><input type="checkbox" class="email" value="jota@testeemail.com"> jota@testeemail.com</td><td><input type="checkbox" class="email" value="diogo.jota@gmail.com"> diogo.jota@gmail.com</td><td><input type="checkbox" class="email" value="jota.diogo@teste.com"> jota.diogo@teste.com</td><td>71</td></tr>
+<tr><td>Rafael Leão</td><td><input type="checkbox" class="email" value="rafaelleao@testeemail.com"> rafaelleao@testeemail.com</td><td><input type="checkbox" class="email" value="leao.rafael@gmail.com"> leao.rafael@gmail.com</td><td><input type="checkbox" class="email" value="rleao@teste.com"> rleao@teste.com</td><td>71</td></tr>
+<tr><td>Pepe Ferreira</td><td><input type="checkbox" class="email" value="pepe@testeemail.com"> pepe@testeemail.com</td><td><input type="checkbox" class="email" value="pepe.ferreira@gmail.com"> pepe.ferreira@gmail.com</td><td><input type="checkbox" class="email" value="pepef@teste.com"> pepef@teste.com</td><td>71</td></tr>
+<tr><td>Bernardo Silva</td><td><input type="checkbox" class="email" value="bernardo@testeemail.com"> bernardo@testeemail.com</td><td><input type="checkbox" class="email" value="bernardo.silva@gmail.com"> bernardo.silva@gmail.com</td><td><input type="checkbox" class="email" value="bsilva@teste.com"> bsilva@teste.com</td><td>71</td></tr>
+<tr><td>João Cancelo</td><td><input type="checkbox" class="email" value="cancelo@testeemail.com"> cancelo@testeemail.com</td><td><input type="checkbox" class="email" value="joao.cancelo@gmail.com"> joao.cancelo@gmail.com</td><td><input type="checkbox" class="email" value="jcancelo@teste.com"> jcancelo@teste.com</td><td>71</td></tr>
+<tr><td>Rúben Dias</td><td><input type="checkbox" class="email" value="rubendias@testeemail.com"> rubendias@testeemail.com</td><td><input type="checkbox" class="email" value="ruben.dias@gmail.com"> ruben.dias@gmail.com</td><td><input type="checkbox" class="email" value="rdias@teste.com"> rdias@teste.com</td><td>71</td></tr>
+<tr><td>Gonçalo Ramos</td><td><input type="checkbox" class="email" value="goncalo@testeemail.com"> goncalo@testeemail.com</td><td><input type="checkbox" class="email" value="goncalo.ramos@gmail.com"> goncalo.ramos@gmail.com</td><td><input type="checkbox" class="email" value="gramos@teste.com"> gramos@teste.com</td><td>71</td></tr>
+
+<!-- Turma 81 -->
+<tr><td>Lionel Andrés Messi Cuccittini</td><td><input type="checkbox" class="email" value="messi@testeemail.com"> messi@testeemail.com</td><td><input type="checkbox" class="email" value="leo.messi@gmail.com"> leo.messi@gmail.com</td><td><input type="checkbox" class="email" value="lionel@teste.com"> lionel@teste.com</td><td>81</td></tr>
+<tr><td>Neymar da Silva Santos Júnior</td><td><input type="checkbox" class="email" value="neymar@testeemail.com"> neymar@testeemail.com</td><td><input type="checkbox" class="email" value="neymarjr@gmail.com"> neymarjr@gmail.com</td><td><input type="checkbox" class="email" value="njr@teste.com"> njr@teste.com</td><td>81</td></tr>
+<tr><td>Ángel Di María</td><td><input type="checkbox" class="email" value="dimaria@testeemail.com"> dimaria@testeemail.com</td><td><input type="checkbox" class="email" value="angel.dimaria@gmail.com"> angel.dimaria@gmail.com</td><td><input type="checkbox" class="email" value="admaria@teste.com"> admaria@teste.com</td><td>81</td></tr>
+<tr><td>Lautaro Martínez</td><td><input type="checkbox" class="email" value="lautaro@testeemail.com"> lautaro@testeemail.com</td><td><input type="checkbox" class="email" value="lautaro.martinez@gmail.com"> lautaro.martinez@gmail.com</td><td><input type="checkbox" class="email" value="lmartinez@teste.com"> lmartinez@teste.com</td><td>81</td></tr>
+<tr><td>Rodrigo De Paul</td><td><input type="checkbox" class="email" value="depaul@testeemail.com"> depaul@testeemail.com</td><td><input type="checkbox" class="email" value="rodrigo.depaul@gmail.com"> rodrigo.depaul@gmail.com</td><td><input type="checkbox" class="email" value="rdepaul@teste.com"> rdepaul@teste.com</td><td>81</td></tr>
+<tr><td>Emiliano Martínez</td><td><input type="checkbox" class="email" value="emiliano@testeemail.com"> emiliano@testeemail.com</td><td><input type="checkbox" class="email" value="emi.martinez@gmail.com"> emi.martinez@gmail.com</td><td><input type="checkbox" class="email" value="emartinez@teste.com"> emartinez@teste.com</td><td>81</td></tr>
+<tr><td>Paulo Dybala</td><td><input type="checkbox" class="email" value="dybala@testeemail.com"> dybala@testeemail.com</td><td><input type="checkbox" class="email" value="paulo.dybala@gmail.com"> paulo.dybala@gmail.com</td><td><input type="checkbox" class="email" value="pdybala@teste.com"> pdybala@teste.com</td><td>81</td></tr>
+<tr><td>Leandro Paredes</td><td><input type="checkbox" class="email" value="paredes@testeemail.com"> paredes@testeemail.com</td><td><input type="checkbox" class="email" value="leandro.paredes@gmail.com"> leandro.paredes@gmail.com</td><td><input type="checkbox" class="email" value="lparedes@teste.com"> lparedes@teste.com</td><td>81</td></tr>
+<tr><td>Gonzalo Higuaín</td><td><input type="checkbox" class="email" value="higuain@testeemail.com"> higuain@testeemail.com</td><td><input type="checkbox" class="email" value="gonzalo.higuain@gmail.com"> gonzalo.higuain@gmail.com</td><td><input type="checkbox" class="email" value="ghiguain@teste.com"> ghiguain@teste.com</td><td>81</td></tr>
+<tr><td>Nicolás Otamendi</td><td><input type="checkbox" class="email" value="otamendi@testeemail.com"> otamendi@testeemail.com</td><td><input type="checkbox" class="email" value="nicolas.otamendi@gmail.com"> nicolas.otamendi@gmail.com</td><td><input type="checkbox" class="email" value="notamendi@teste.com"> notamendi@teste.com</td><td>81</td></tr>
+
+<!-- Turma 82 -->
+<tr><td>Kylian Mbappé Lottin</td><td><input type="checkbox" class="email" value="mbappe@testeemail.com"> mbappe@testeemail.com</td><td><input type="checkbox" class="email" value="k.mbappe@gmail.com"> k.mbappe@gmail.com</td><td><input type="checkbox" class="email" value="mbappe.kylian@teste.com"> mbappe.kylian@teste.com</td><td>82</td></tr>
+<tr><td>Antoine Griezmann</td><td><input type="checkbox" class="email" value="griezmann@testeemail.com"> griezmann@testeemail.com</td><td><input type="checkbox" class="email" value="antoine.griezmann@gmail.com"> antoine.griezmann@gmail.com</td><td><input type="checkbox" class="email" value="agriezmann@teste.com"> agriezmann@teste.com</td><td>82</td></tr>
+<tr><td>Ousmane Dembélé</td><td><input type="checkbox" class="email" value="dembele@testeemail.com"> dembele@testeemail.com</td><td><input type="checkbox" class="email" value="ousmane.dembele@gmail.com"> ousmane.dembele@gmail.com</td><td><input type="checkbox" class="email" value="odembele@teste.com"> odembele@teste.com</td><td>82</td></tr>
+<tr><td>Paul Pogba</td><td><input type="checkbox" class="email" value="pogba@testeemail.com"> pogba@testeemail.com</td><td><input type="checkbox" class="email" value="paul.pogba@gmail.com"> paul.pogba@gmail.com</td><td><input type="checkbox" class="email" value="ppogba@teste.com"> ppogba@teste.com</td><td>82</td></tr>
+<tr><td>Karim Benzema</td><td><input type="checkbox" class="email" value="benzema@testeemail.com"> benzema@testeemail.com</td><td><input type="checkbox" class="email" value="karim.benzema@gmail.com"> karim.benzema@gmail.com</td><td><input type="checkbox" class="email" value="kbenzema@teste.com"> kbenzema@teste.com</td><td>82</td></tr>
+<tr><td>Raphaël Varane</td><td><input type="checkbox" class="email" value="varane@testeemail.com"> varane@testeemail.com</td><td><input type="checkbox" class="email" value="raphael.varane@gmail.com"> raphael.varane@gmail.com</td><td><input type="checkbox" class="email" value="rvarane@teste.com"> rvarane@teste.com</td><td>82</td></tr>
+<tr><td>N’Golo Kanté</td><td><input type="checkbox" class="email" value="kante@testeemail.com"> kante@testeemail.com</td><td><input type="checkbox" class="email" value="ngolo.kante@gmail.com"> ngolo.kante@gmail.com</td><td><input type="checkbox" class="email" value="nkante@teste.com"> nkante@teste.com</td><td>82</td></tr>
+<tr><td>Hugo Lloris</td><td><input type="checkbox" class="email" value="lloris@testeemail.com"> lloris@testeemail.com</td><td><input type="checkbox" class="email" value="hugo.lloris@gmail.com"> hugo.lloris@gmail.com</td><td><input type="checkbox" class="email" value="hlloris@teste.com"> hlloris@teste.com</td><td>82</td></tr>
+<tr><td>Olivier Giroud</td><td><input type="checkbox" class="email" value="giroud@testeemail.com"> giroud@testeemail.com</td><td><input type="checkbox" class="email" value="olivier.giroud@gmail.com"> olivier.giroud@gmail.com</td><td><input type="checkbox" class="email" value="ogiroud@teste.com"> ogiroud@teste.com</td><td>82</td></tr>
+<tr><td>Eduardo Camavinga</td><td><input type="checkbox" class="email" value="camavinga@testeemail.com"> camavinga@testeemail.com</td><td><input type="checkbox" class="email" value="eduardo.camavinga@gmail.com"> eduardo.camavinga@gmail.com</td><td><input type="checkbox" class="email" value="ecamavinga@teste.com"> ecamavinga@teste.com</td><td>82</td></tr>
+
+<!-- Turma 91 -->
+<tr><td>Harry Kane</td><td><input type="checkbox" class="email" value="harrykane@testeemail.com"> harrykane@testeemail.com</td><td><input type="checkbox" class="email" value="harry.kane@gmail.com"> harry.kane@gmail.com</td><td><input type="checkbox" class="email" value="hkane@teste.com"> hkane@teste.com</td><td>91</td></tr>
+<tr><td>Phil Foden</td><td><input type="checkbox" class="email" value="foden@testeemail.com"> foden@testeemail.com</td><td><input type="checkbox" class="email" value="phil.foden@gmail.com"> phil.foden@gmail.com</td><td><input type="checkbox" class="email" value="pfoden@teste.com"> pfoden@teste.com</td><td>91</td></tr>
+<tr><td>Jude Bellingham</td><td><input type="checkbox" class="email" value="bellingham@testeemail.com"> bellingham@testeemail.com</td><td><input type="checkbox" class="email" value="jude.bellingham@gmail.com"> jude.bellingham@gmail.com</td><td><input type="checkbox" class="email" value="jbellingham@teste.com"> jbellingham@teste.com</td><td>91</td></tr>
+<tr><td>Marcus Rashford</td><td><input type="checkbox" class="email" value="rashford@testeemail.com"> rashford@testeemail.com</td><td><input type="checkbox" class="email" value="marcus.rashford@gmail.com"> marcus.rashford@gmail.com</td><td><input type="checkbox" class="email" value="mrashford@teste.com"> mrashford@teste.com</td><td>91</td></tr>
+<tr><td>Raheem Sterling</td><td><input type="checkbox" class="email" value="sterling@testeemail.com"> sterling@testeemail.com</td><td><input type="checkbox" class="email" value="raheem.sterling@gmail.com"> raheem.sterling@gmail.com</td><td><input type="checkbox" class="email" value="rsterling@teste.com"> rsterling@teste.com</td><td>91</td></tr>
+<tr><td>Jack Grealish</td><td><input type="checkbox" class="email" value="grealish@testeemail.com"> grealish@testeemail.com</td><td><input type="checkbox" class="email" value="jack.grealish@gmail.com"> jack.grealish@gmail.com</td><td><input type="checkbox" class="email" value="jgrealish@teste.com"> jgrealish@teste.com</td><td>91</td></tr>
+<tr><td>Declan Rice</td><td><input type="checkbox" class="email" value="rice@testeemail.com"> rice@testeemail.com</td><td><input type="checkbox" class="email" value="declan.rice@gmail.com"> declan.rice@gmail.com</td><td><input type="checkbox" class="email" value="drice@teste.com"> drice@teste.com</td><td>91</td></tr>
+<tr><td>Trent Alexander-Arnold</td><td><input type="checkbox" class="email" value="trent@testeemail.com"> trent@testeemail.com</td><td><input type="checkbox" class="email" value="trent.alexander@gmail.com"> trent.alexander@gmail.com</td><td><input type="checkbox" class="email" value="tarnold@teste.com"> tarnold@teste.com</td><td>91</td></tr>
+<tr><td>Jordan Pickford</td><td><input type="checkbox" class="email" value="pickford@testeemail.com"> pickford@testeemail.com</td><td><input type="checkbox" class="email" value="jordan.pickford@gmail.com"> jordan.pickford@gmail.com</td><td><input type="checkbox" class="email" value="jpickford@teste.com"> jpickford@teste.com</td><td>91</td></tr>
+<tr><td>Kieran Trippier</td><td><input type="checkbox" class="email" value="trippier@testeemail.com"> trippier@testeemail.com</td><td><input type="checkbox" class="email" value="kieran.trippier@gmail.com"> kieran.trippier@gmail.com</td><td><input type="checkbox" class="email" value="ktrippier@teste.com"> ktrippier@teste.com</td><td>91</td></tr>
+
+<!-- Turma 111 -->
+<tr><td>Ronaldinho Gaúcho</td><td><input type="checkbox" class="email" value="ronaldinho@testeemail.com"> ronaldinho@testeemail.com</td><td><input type="checkbox" class="email" value="ronaldinho.gaucho@gmail.com"> ronaldinho.gaucho@gmail.com</td><td><input type="checkbox" class="email" value="rgaúcho@teste.com"> rgaúcho@teste.com</td><td>111</td></tr>
+<tr><td>Kaká Leite</td><td><input type="checkbox" class="email" value="kaka@testeemail.com"> kaka@testeemail.com</td><td><input type="checkbox" class="email" value="ricardo.kaka@gmail.com"> ricardo.kaka@gmail.com</td><td><input type="checkbox" class="email" value="rkaka@teste.com"> rkaka@teste.com</td><td>111</td></tr>
+<tr><td>Adriano Imperador</td><td><input type="checkbox" class="email" value="adriano@testeemail.com"> adriano@testeemail.com</td><td><input type="checkbox" class="email" value="adriano.imperador@gmail.com"> adriano.imperador@gmail.com</td><td><input type="checkbox" class="email" value="aimperador@teste.com"> aimperador@teste.com</td><td>111</td></tr>
+<tr><td>Robinho Souza</td><td><input type="checkbox" class="email" value="robinho@testeemail.com"> robinho@testeemail.com</td><td><input type="checkbox" class="email" value="robinho.souza@gmail.com"> robinho.souza@gmail.com</td><td><input type="checkbox" class="email" value="rsouza@teste.com"> rsouza@teste.com</td><td>111</td></tr>
+<tr><td>Alex de Souza</td><td><input type="checkbox" class="email" value="alex@testeemail.com"> alex@testeemail.com</td><td><input type="checkbox" class="email" value="alex.desouza@gmail.com"> alex.desouza@gmail.com</td><td><input type="checkbox" class="email" value="adesouza@teste.com"> adesouza@teste.com</td><td>111</td></tr>
+<tr><td>Ricardinho Oliveira</td><td><input type="checkbox" class="email" value="ricardinho@testeemail.com"> ricardinho@testeemail.com</td><td><input type="checkbox" class="email" value="ricardinho.oliveira@gmail.com"> ricardinho.oliveira@gmail.com</td><td><input type="checkbox" class="email" value="roliveira@teste.com"> roliveira@teste.com</td><td>111</td></tr>
+<tr><td>Elano Blumer</td><td><input type="checkbox" class="email" value="elano@testeemail.com"> elano@testeemail.com</td><td><input type="checkbox" class="email" value="elano.blumer@gmail.com"> elano.blumer@gmail.com</td><td><input type="checkbox" class="email" value="eblumer@teste.com"> eblumer@teste.com</td><td>111</td></tr>
+<tr><td>Diego Ribas</td><td><input type="checkbox" class="email" value="diego@testeemail.com"> diego@testeemail.com</td><td><input type="checkbox" class="email" value="diego.ribas@gmail.com"> diego.ribas@gmail.com</td><td><input type="checkbox" class="email" value="dribas@teste.com"> dribas@teste.com</td><td>111</td></tr>
+<tr><td>Julio Baptista</td><td><input type="checkbox" class="email" value="baptista@testeemail.com"> baptista@testeemail.com</td><td><input type="checkbox" class="email" value="julio.baptista@gmail.com"> julio.baptista@gmail.com</td><td><input type="checkbox" class="email" value="jbaptista@teste.com"> jbaptista@teste.com</td><td>111</td></tr>
+<tr><td>Edu Gaspar</td><td><input type="checkbox" class="email" value="edu@testeemail.com"> edu@testeemail.com</td><td><input type="checkbox" class="email" value="edu.gaspar@gmail.com"> edu.gaspar@gmail.com</td><td><input type="checkbox" class="email" value="egaspar@teste.com"> egaspar@teste.com</td><td>111</td></tr>
+
+<!-- Turma 121 -->
+<tr><td>Thiago Silva</td><td><input type="checkbox" class="email" value="thiagosilva@testeemail.com"> thiagosilva@testeemail.com</td><td><input type="checkbox" class="email" value="thiago.silva@gmail.com"> thiago.silva@gmail.com</td><td><input type="checkbox" class="email" value="tsilva@teste.com"> tsilva@teste.com</td><td>121</td></tr>
+<tr><td>Marquinhos Correa</td><td><input type="checkbox" class="email" value="marquinhos@testeemail.com"> marquinhos@testeemail.com</td><td><input type="checkbox" class="email" value="marquinhos.correa@gmail.com"> marquinhos.correa@gmail.com</td><td><input type="checkbox" class="email" value="mcorrea@teste.com"> mcorrea@teste.com</td><td>121</td></tr>
+<tr><td>Casemiro Santos</td><td><input type="checkbox" class="email" value="casemiro@testeemail.com"> casemiro@testeemail.com</td><td><input type="checkbox" class="email" value="casemiro.santos@gmail.com"> casemiro.santos@gmail.com</td><td><input type="checkbox" class="email" value="csantos@teste.com"> csantos@teste.com</td><td>121</td></tr>
+<tr><td>Fred Rodrigues</td><td><input type="checkbox" class="email" value="fred@testeemail.com"> fred@testeemail.com</td><td><input type="checkbox" class="email" value="fred.rodrigues@gmail.com"> fred.rodrigues@gmail.com</td><td><input type="checkbox" class="email" value="frodrigues@teste.com"> frodrigues@teste.com</td><td>121</td></tr>
+<tr><td>Lucas Paquetá</td><td><input type="checkbox" class="email" value="paqueta@testeemail.com"> paqueta@testeemail.com</td><td><input type="checkbox" class="email" value="lucas.paqueta@gmail.com"> lucas.paqueta@gmail.com</td><td><input type="checkbox" class="email" value="lpaqueta@teste.com"> lpaqueta@teste.com</td><td>121</td></tr>
+<tr><td>Gabriel Jesus</td><td><input type="checkbox" class="email" value="gabrieljesus@testeemail.com"> gabrieljesus@testeemail.com</td><td><input type="checkbox" class="email" value="gabriel.jesus@gmail.com"> gabriel.jesus@gmail.com</td><td><input type="checkbox" class="email" value="gjesus@teste.com"> gjesus@teste.com</td><td>121</td></tr>
+<tr><td>Raphinha Dias</td><td><input type="checkbox" class="email" value="raphinha@testeemail.com"> raphinha@testeemail.com</td><td><input type="checkbox" class="email" value="raphinha.dias@gmail.com"> raphinha.dias@gmail.com</td><td><input type="checkbox" class="email" value="rdias@teste.com"> rdias@teste.com</td><td>121</td></tr>
+<tr><td>Richarlison Andrade</td><td><input type="checkbox" class="email" value="richarlison@testeemail.com"> richarlison@testeemail.com</td><td><input type="checkbox" class="email" value="richarlison.andrade@gmail.com"> richarlison.andrade@gmail.com</td><td><input type="checkbox" class="email" value="randrade@teste.com"> randrade@teste.com</td><td>121</td></tr>
+<tr><td>Bruno Guimarães</td><td><input type="checkbox" class="email" value="brunoguimaraes@testeemail.com"> brunoguimaraes@testeemail.com</td><td><input type="checkbox" class="email" value="bruno.guimaraes@gmail.com"> bruno.guimaraes@gmail.com</td><td><input type="checkbox" class="email" value="bguimaraes@teste.com"> bguimaraes@teste.com</td><td>121</td></tr>
+<tr><td>Antony Santos</td><td><input type="checkbox" class="email" value="antony@testeemail.com"> antony@testeemail.com</td><td><input type="checkbox" class="email" value="antony.santos@gmail.com"> antony.santos@gmail.com</td><td><input type="checkbox" class="email" value="asantos@teste.com"> asantos@teste.com</td><td>121</td></tr>
+
+<!-- Turma 131 -->
+<tr><td>Lionel Messi</td><td><input type="checkbox" class="email" value="messi@testeemail.com"> messi@testeemail.com</td><td><input type="checkbox" class="email" value="lionel.messi@gmail.com"> lionel.messi@gmail.com</td><td><input type="checkbox" class="email" value="lmessi@teste.com"> lmessi@teste.com</td><td>131</td></tr>
+<tr><td>Cristiano Ronaldo</td><td><input type="checkbox" class="email" value="ronaldo@testeemail.com"> ronaldo@testeemail.com</td><td><input type="checkbox" class="email" value="cristiano.ronaldo@gmail.com"> cristiano.ronaldo@gmail.com</td><td><input type="checkbox" class="email" value="cronaldo@teste.com"> cronaldo@teste.com</td><td>131</td></tr>
+<tr><td>Neymar Junior</td><td><input type="checkbox" class="email" value="neymar@testeemail.com"> neymar@testeemail.com</td><td><input type="checkbox" class="email" value="neymar.jr@gmail.com"> neymar.jr@gmail.com</td><td><input type="checkbox" class="email" value="njr@teste.com"> njr@teste.com</td><td>131</td></tr>
+<tr><td>Kylian Mbappé</td><td><input type="checkbox" class="email" value="mbappe@testeemail.com"> mbappe@testeemail.com</td><td><input type="checkbox" class="email" value="kylian.mbappe@gmail.com"> kylian.mbappe@gmail.com</td><td><input type="checkbox" class="email" value="kmbappe@teste.com"> kmbappe@teste.com</td><td>131</td></tr>
+<tr><td>Erling Haaland</td><td><input type="checkbox" class="email" value="haaland@testeemail.com"> haaland@testeemail.com</td><td><input type="checkbox" class="email" value="erling.haaland@gmail.com"> erling.haaland@gmail.com</td><td><input type="checkbox" class="email" value="ehaaland@teste.com"> ehaaland@teste.com</td><td>131</td></tr>
+<tr><td>Kevin De Bruyne</td><td><input type="checkbox" class="email" value="debruyne@testeemail.com"> debruyne@testeemail.com</td><td><input type="checkbox" class="email" value="kevin.debruyne@gmail.com"> kevin.debruyne@gmail.com</td><td><input type="checkbox" class="email" value="kdebruyne@teste.com"> kdebruyne@teste.com</td><td>131</td></tr>
+<tr><td>Robert Lewandowski</td><td><input type="checkbox" class="email" value="lewandowski@testeemail.com"> lewandowski@testeemail.com</td><td><input type="checkbox" class="email" value="robert.lewandowski@gmail.com"> robert.lewandowski@gmail.com</td><td><input type="checkbox" class="email" value="rlewandowski@teste.com"> rlewandowski@teste.com</td><td>131</td></tr>
+<tr><td>Mohamed Salah</td><td><input type="checkbox" class="email" value="salah@testeemail.com"> salah@testeemail.com</td><td><input type="checkbox" class="email" value="mohamed.salah@gmail.com"> mohamed.salah@gmail.com</td><td><input type="checkbox" class="email" value="msalah@teste.com"> msalah@teste.com</td><td>131</td></tr>
+<tr><td>Virgil Van Dijk</td><td><input type="checkbox" class="email" value="vandijk@testeemail.com"> vandijk@testeemail.com</td><td><input type="checkbox" class="email" value="virgil.vandijk@gmail.com"> virgil.vandijk@gmail.com</td><td><input type="checkbox" class="email" value="vvandijk@teste.com"> vvandijk@teste.com</td><td>131</td></tr>
+<tr><td>Luka Modric</td><td><input type="checkbox" class="email" value="modric@testeemail.com"> modric@testeemail.com</td><td><input type="checkbox" class="email" value="luka.modric@gmail.com"> luka.modric@gmail.com</td><td><input type="checkbox" class="email" value="lmodric@teste.com"> lmodric@teste.com</td><td>131</td></tr>
+
+
+            </tbody>
+        </table>
+    </section>
+<script src="lista.js"></script>
+
+</body>
+</html>
